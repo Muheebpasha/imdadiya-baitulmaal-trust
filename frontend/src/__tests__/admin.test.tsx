@@ -31,8 +31,8 @@ describe("adminNav", () => {
     expect(adminNav.length).toBeGreaterThan(0);
   });
 
-  it("only the dashboard is ready in milestone 2", () => {
-    expect(allAdminNavItems.filter((i) => i.ready).map((i) => i.id)).toEqual(["dashboard"]);
+  it("only the dashboard and slider are ready after milestone 3", () => {
+    expect(allAdminNavItems.filter((i) => i.ready).map((i) => i.id)).toEqual(["dashboard", "slider"]);
   });
 });
 

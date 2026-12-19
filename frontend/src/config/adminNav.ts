@@ -40,7 +40,7 @@ export const adminNav: AdminNavGroup[] = [
   {
     label: "Homepage",
     items: [
-      { id: "slider", label: "Slider", href: "/admin/slider", icon: SlidersHorizontal, ready: false, milestone: "Milestone 3" },
+      { id: "slider", label: "Slider", href: "/admin/slider", icon: SlidersHorizontal, ready: true },
       { id: "sections", label: "Homepage sections", href: "/admin/homepage", icon: LayoutTemplate, ready: false, milestone: "Milestone 4" },
     ],
   },
