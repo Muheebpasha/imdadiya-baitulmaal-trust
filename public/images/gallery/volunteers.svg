@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Sample image: volunteers at work">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#072A5A"/><stop offset="1" stop-color="#1B7FC4"/></linearGradient>
+<radialGradient id="r" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#A7E3C8" stop-opacity="0.55"/><stop offset="1" stop-color="#A7E3C8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#g)"/>
+<circle cx="720" cy="240" r="360" fill="url(#r)"/>
+<g fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="2">
+<circle cx="960" cy="600" r="280"/><circle cx="960" cy="600" r="192"/><circle cx="960" cy="600" r="104"/>
+</g>
+<path d="M0 656 Q 300 560 600 656 T 1200 624 V 800 H0 Z" fill="#fff" fill-opacity="0.12"/>
+<rect x="60" y="48" width="360" height="60" rx="29.599999999999998" fill="#fff" fill-opacity="0.9"/>
+<text x="78" y="86.4" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#0B3C7D" letter-spacing="1.5">SAMPLE IMAGE</text>
+</svg>

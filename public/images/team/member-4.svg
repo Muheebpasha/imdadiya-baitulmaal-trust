@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Sample profile placeholder">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3C7D"/><stop offset="1" stop-color="#0F9D6B"/></linearGradient></defs>
+<rect width="400" height="400" fill="url(#g)"/>
+<circle cx="200" cy="155" r="68" fill="#fff" fill-opacity="0.85"/>
+<path d="M60 400 C60 290 130 245 200 245 S340 290 340 400 Z" fill="#fff" fill-opacity="0.85"/>
+<rect x="115" y="352" width="170" height="30" rx="15" fill="#0B3C7D" fill-opacity="0.9"/>
+<text x="200" y="373" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#fff" letter-spacing="1.2">SAMPLE</text>
+</svg>

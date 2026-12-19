@@ -1,0 +1,106 @@
+import type { GalleryCategoryOption, GalleryImage } from "@/types/gallery";
+
+export const galleryCategories: GalleryCategoryOption[] = [
+  { value: "all", label: "All Photos" },
+  { value: "community-events", label: "Community Events" },
+  { value: "charity-activities", label: "Charity Activities" },
+  { value: "programmes", label: "Programmes" },
+  { value: "other-activities", label: "Other Activities" },
+];
+
+/**
+ * SAMPLE DATA ONLY. These are generated placeholder illustrations, not photographs
+ * of the trust's work. Replace with real photographs (or the API) when available.
+ */
+export const galleryImages: GalleryImage[] = [
+  {
+    id: "g1",
+    src: "/images/gallery/community-gathering.svg",
+    alt: "Sample placeholder image for a community gathering",
+    caption: "Community gathering (sample image)",
+    category: "community-events",
+    width: 1200,
+    height: 800,
+    isPlaceholder: true,
+  },
+  {
+    id: "g2",
+    src: "/images/gallery/welfare-drive.svg",
+    alt: "Sample placeholder image for a welfare drive",
+    caption: "Welfare drive (sample image)",
+    category: "charity-activities",
+    width: 1200,
+    height: 900,
+    isPlaceholder: true,
+  },
+  {
+    id: "g3",
+    src: "/images/gallery/education-support.svg",
+    alt: "Sample placeholder image for an education programme",
+    caption: "Education programme (sample image)",
+    category: "programmes",
+    width: 1200,
+    height: 800,
+    isPlaceholder: true,
+  },
+  {
+    id: "g4",
+    src: "/images/gallery/relief-distribution.svg",
+    alt: "Sample placeholder image for relief distribution",
+    caption: "Relief distribution (sample image)",
+    category: "charity-activities",
+    width: 1200,
+    height: 800,
+    isPlaceholder: true,
+  },
+  {
+    id: "g5",
+    src: "/images/gallery/health-camp.svg",
+    alt: "Sample placeholder image for a health camp",
+    caption: "Health camp (sample image)",
+    category: "programmes",
+    width: 1200,
+    height: 900,
+    isPlaceholder: true,
+  },
+  {
+    id: "g6",
+    src: "/images/gallery/volunteers.svg",
+    alt: "Sample placeholder image for volunteers",
+    caption: "Volunteers at work (sample image)",
+    category: "other-activities",
+    width: 1200,
+    height: 800,
+    isPlaceholder: true,
+  },
+  {
+    id: "g7",
+    src: "/images/gallery/workshop.svg",
+    alt: "Sample placeholder image for a workshop",
+    caption: "Workshop session (sample image)",
+    category: "programmes",
+    width: 1200,
+    height: 800,
+    isPlaceholder: true,
+  },
+  {
+    id: "g8",
+    src: "/images/gallery/festival-event.svg",
+    alt: "Sample placeholder image for a community event",
+    caption: "Community event (sample image)",
+    category: "community-events",
+    width: 1200,
+    height: 900,
+    isPlaceholder: true,
+  },
+  {
+    id: "g9",
+    src: "/images/gallery/meeting.svg",
+    alt: "Sample placeholder image for a trust meeting",
+    caption: "Trust meeting (sample image)",
+    category: "other-activities",
+    width: 1200,
+    height: 800,
+    isPlaceholder: true,
+  },
+];

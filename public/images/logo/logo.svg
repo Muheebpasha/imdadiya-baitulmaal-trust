@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Logo placeholder">
+<circle cx="80" cy="80" r="76" fill="#fff" stroke="#0B3C7D" stroke-width="5"/>
+<circle cx="80" cy="80" r="62" fill="none" stroke="#0F9D6B" stroke-width="3" stroke-dasharray="4 6"/>
+<text x="80" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="800" fill="#0B3C7D">IBM</text>
+<text x="80" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#0F9D6B" letter-spacing="1.5">LOGO PLACEHOLDER</text>
+</svg>
