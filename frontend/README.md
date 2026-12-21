@@ -45,9 +45,93 @@ Copy `.env.example` to `.env.local` (never commit `.env.local`; it is git-ignore
 | `NEXT_PUBLIC_CONTACT_EMAIL` / `_PHONE` / `_ADDRESS` | Contact details (placeholders shown when blank) |
 | `NEXT_PUBLIC_MAP_EMBED_URL` / `_MAP_LINK_URL` | Google Maps embed `src` URL and "open in Maps" link |
 | `NEXT_PUBLIC_SOCIAL_*` | Official social profile URLs (hidden when blank) |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Trust's official WhatsApp number for the chat widget (digits only, with country code, e.g. `919XXXXXXXXX`) |
 | `NEXT_PUBLIC_UPI_ID` / `_UPI_PAYEE_NAME` | Trust's UPI ID (never hard-coded) and payee name |
 
 `NEXT_PUBLIC_*` values are embedded in the browser bundle — never put secrets in them.
+
+## Responsive design
+
+The site is built mobile-first with Tailwind's default breakpoints (`sm` 640px, `md` 768px, `lg` 1024px, `xl` 1280px,
+`2xl` 1536px). They are guidelines: components use flexible grids and `min-w-0` / wrapping, so intermediate widths adapt too.
+
+| Area | Mobile (< 640px) | Tablet (640-1023px) | Laptop (1024px+) / desktop |
+| --- | --- | --- | --- |
+| Header | Logo, Pay Now, hamburger (menu closes on navigation or `Esc`) | Same compact header | Full navigation + Pay Now |
+| Gallery | 1 column | 2 columns | 3 columns, 4 from 1536px |
+| Team | 1 column | 2 columns | 4 columns |
+| Contact | Single column, full-width fields | Two-field rows | Details and form side by side |
+| Donate | Full-width card, 2-column amount buttons | 5 amount buttons in a row | Centred two-column layout |
+
+Other details:
+
+- `viewport-fit=cover` plus `env(safe-area-inset-*)` keep content and the chat widget clear of notches and home bars.
+- Content is centred in a `max-w-7xl` container, so ultrawide screens never stretch lines of text.
+- No horizontal scrolling (`body { overflow-x: hidden }` is a safety net; pages are also checked for overflow, see Testing).
+- Interactive controls are at least 44px tall. Motion respects `prefers-reduced-motion`.
+- The hero slider's arrows (shown from 768px) have reserved space so they never cover slide text.
+
+## WhatsApp chat widget
+
+A floating button (bottom-right) appears on every public page (not on `/admin`). It opens a small chat card with a
+welcome message, five quick options, an editable message box and a **Continue to WhatsApp** button.
+
+```
+src/lib/whatsapp.ts                         number parsing, message validation, wa.me URL, quick replies
+src/components/whatsapp/WhatsAppWidget.tsx   floating button, open/close, focus return, lazy-loads the popup
+src/components/whatsapp/WhatsAppChatPopup.tsx   header, welcome message, footer, Continue logic
+src/components/whatsapp/WhatsAppQuickReplies.tsx
+src/components/whatsapp/WhatsAppMessageInput.tsx
+```
+
+### Setting the WhatsApp number
+
+1. Put the trust's official number in `.env.local` (local) or your hosting provider's environment settings (production):
+
+   ```
+   NEXT_PUBLIC_WHATSAPP_NUMBER=919XXXXXXXXX
+   ```
+
+2. Use the international format with **digits only**: country code (India = `91`) followed by the number, no `+`, spaces or
+   hyphens. Formatting such as `+91 98765-43210` is tolerated and cleaned, but a bare 10-digit number is rejected on
+   purpose (the country code is never guessed).
+3. Restart `npm run dev`, or rebuild for production (`NEXT_PUBLIC_*` values are embedded at build time).
+
+The number is never hard-coded. If it is missing or malformed, clicking **Continue to WhatsApp** shows a friendly notice
+with a link to the Contact Us page and **no link is opened**.
+
+### How the redirect works
+
+1. The visitor picks a quick option (fills the message box) and/or types their own message.
+2. On **Continue to WhatsApp** the message is checked (empty or whitespace-only messages are rejected) and the number is read from config.
+3. The message is URL-encoded and the page opens `https://wa.me/{number}?text={encoded message}` in a new tab.
+   Mobile browsers hand this to the WhatsApp app; desktop opens WhatsApp Web or the desktop app.
+4. **The visitor must press Send inside WhatsApp.** The website cannot send the message, so it never says "message sent"; it
+   says WhatsApp should be open with the message ready and that it has not been sent yet. The trust receives it only after
+   the visitor sends it.
+
+Keyboard: `Enter` adds a new line in the message box, `Ctrl/Cmd + Enter` continues, `Esc` closes the popup and returns focus
+to the floating button. On screens under 1024px the button hides while a page form field has focus so it never covers a field.
+The popup code is a separate ~7 KB chunk fetched only when the visitor hovers, focuses or clicks the button.
+
+> The button icon is a neutral speech-bubble glyph, not the official WhatsApp artwork. Replace `WhatsAppIcon.tsx` if the
+> trust wants the exact brand mark (follow WhatsApp's brand guidelines).
+
+## Testing
+
+```powershell
+npm run lint; npm run typecheck; npm test; npm run build
+```
+
+- `src/__tests__/whatsapp.test.tsx` covers number parsing, URL encoding, empty-message rejection, the configured number,
+  the missing-number notice, `Esc` and focus return, draft retention and form-field hiding.
+- Layout checks need a real browser. A suggested manual pass (or Playwright script) is: widths 320, 375, 390, 430, 640, 768,
+  1024, 1280, 1440 and 1920 on all six pages, portrait and landscape; assert there is no horizontal scroll
+  (`document.documentElement.scrollWidth <= clientWidth`), the floating button is fully on screen, and the popup stays below
+  the header and clear of the button. Also try browser zoom to 200-400%, `prefers-reduced-motion`, a throttled network,
+  keyboard-only use and touch.
+- To try the widget locally without the real number, set any valid-looking value in `.env.local` (for example
+  `919000000000`) and use a test chat. Do not commit it.
 
 ## Logo and images
 

@@ -52,16 +52,16 @@ export function Footer() {
 
         <nav aria-label="Footer">
           <h2 className="text-base font-bold text-white">Quick Links</h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-4 space-y-1 text-sm">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:text-white hover:underline">
+                <Link href={item.href} className="inline-flex min-h-11 items-center hover:text-white hover:underline">
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/donate" className="hover:text-white hover:underline">
+              <Link href="/donate" className="inline-flex min-h-11 items-center hover:text-white hover:underline">
                 Pay Now
               </Link>
             </li>
@@ -95,7 +95,7 @@ export function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex rounded-full border border-white/30 px-4 py-1.5 transition-colors hover:bg-white hover:text-brand-800"
+                    className="inline-flex min-h-11 items-center rounded-full border border-white/30 px-4 py-1.5 transition-colors hover:bg-white hover:text-brand-800"
                   >
                     {s.label}
                   </a>
@@ -109,7 +109,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-4 py-5 text-center text-xs text-white/70 sm:px-6 lg:px-8">
+        <p className="mx-auto max-w-7xl px-4 pb-24 pt-5 text-center text-xs text-white/70 sm:px-6 sm:pb-20 lg:px-8">
           © <CurrentYear /> {siteConfig.name}. All rights reserved. Reg No: {siteConfig.registrationNumber}
         </p>
       </div>

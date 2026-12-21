@@ -56,7 +56,7 @@ export function GalleryGrid({ images }: GalleryGridProps) {
           <p className="mt-1 text-ink-soft">Please check another category or come back soon.</p>
         </div>
       ) : (
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {visible.map((image, i) => (
             <li key={image.id} className="animate-fade-up" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
               <GalleryCard image={image} priority={i < 3} onOpen={() => setOpenIndex(i)} />

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppWidget } from "@/components/whatsapp/WhatsAppWidget";
 import { siteConfig } from "@/config/site";
 import { organizationJsonLd, serializeJsonLd, websiteJsonLd } from "@/lib/seo";
 
@@ -42,6 +43,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#0b3c7d",
 };
 
@@ -64,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <WhatsAppWidget />
       </body>
     </html>
   );

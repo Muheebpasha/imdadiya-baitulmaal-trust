@@ -37,7 +37,7 @@ export function SlideView({ slide, priority = false }: { slide: Slide; priority?
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-900/75 to-brand-900/30" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-900/70 via-transparent to-transparent" />
 
-      <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-6 pb-16 lg:px-8">
+      <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-6 pb-16 md:px-16 lg:px-20">
         <div className="max-w-2xl">
           {slide.subtitle ? <p className="text-base font-medium text-accent sm:text-lg">{slide.subtitle}</p> : null}
           <h2 className="mt-3 font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">{slide.title}</h2>

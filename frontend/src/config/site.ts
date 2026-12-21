@@ -7,6 +7,8 @@
  * for `null` values — never an invented value.
  */
 
+import { parseWhatsAppNumber, type WhatsAppNumberResult } from "@/lib/whatsapp";
+
 const clean = (value: string | undefined): string | null => {
   const trimmed = value?.trim();
   return trimmed ? trimmed : null;
@@ -75,6 +77,15 @@ export const siteConfig = {
     mapEmbedUrl: clean(process.env.NEXT_PUBLIC_MAP_EMBED_URL),
     /** Link that opens the location in Google Maps. */
     mapLinkUrl: clean(process.env.NEXT_PUBLIC_MAP_LINK_URL),
+  },
+
+  /**
+   * WhatsApp Click-to-Chat. Set NEXT_PUBLIC_WHATSAPP_NUMBER to the trust's official number in international format with
+   * digits only (India: 91 + 10-digit number). Never hardcode or guess it. When unset or malformed the chat widget shows
+   * a friendly notice instead of opening a broken link.
+   */
+  whatsapp: {
+    number: parseWhatsAppNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) satisfies WhatsAppNumberResult,
   },
 
   social: socialCandidates.filter((s): s is SocialLink => s.href !== null),
